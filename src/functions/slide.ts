@@ -1,8 +1,10 @@
 import type { Slide } from "../types/slide";
 import type { Presentation } from '../types/presentation';
 
-function addSlide( presentation: Presentation, slide: Slide): Presentation
-{
+function addSlide(
+    presentation: Presentation, 
+    slide: Slide
+): Presentation {
     return {
         ...presentation,
         slides: [...presentation.slides, slide]
@@ -10,10 +12,9 @@ function addSlide( presentation: Presentation, slide: Slide): Presentation
 }
 
 function removeSlides(
-    presentation: Presentation, 
+    presentation: Presentation,
     slidesIds: string[]
-): Presentation
-{
+): Presentation {
     return {
         ...presentation,
         slides: presentation.slides.filter(
@@ -24,64 +25,67 @@ function removeSlides(
 
 function moveSlide(
     presentation: Presentation,
-    slideId: string, 
+    slideId: string,
     newIndex: number
-): Presentation
-{
+): Presentation {
     const slide = presentation.slides.find(s => s.id === slideId);
-    const slides = slide 
+    const slides = slide
         ? presentation.slides.filter(s => s.id !== slide.id)
         : presentation.slides;
-    
+
     if (slide) {
         for (let i = slides.length - 1; i >= 0; i--) {
-            slides[i + 1] = slides[i]!; 
+            slides[i + 1] = slides[i]!;
             if (i === newIndex) {
-                slides[i] = slide; 
+                slides[i] = slide;
                 break;
             }
         }
     }
 
     return {
-        ...presentation, 
+        ...presentation,
         slides: slides
     }
 }
 
-function setActiveSlide(presentation: Presentation, slideId: string): Presentation 
-{
+function setActiveSlide(
+    presentation: Presentation,
+    slideId: string
+): Presentation {
     return {
         ...presentation,
         activeSlideId: slideId
     }
 }
 
-function duplicateSlide(presentation: Presentation, slideId: string): Presentation 
-{
+function duplicateSlide(
+    presentation: Presentation,
+    slideId: string
+): Presentation {
     const slide = presentation.slides.find(s => s.id === slideId);
-    const slides = slide 
+    const slides = slide
         ? presentation.slides.filter(s => s.id !== slide.id)
         : presentation.slides;
-    
+
     if (slide) {
         const nextSlideIdx = presentation
             .slides
             .findIndex(
                 s => s.id === slide!.id
             ) + 1;
-            
+
         for (let i = slides.length - 1; i >= 0; i--) {
-            slides[i + 1] = slides[i]!; 
+            slides[i + 1] = slides[i]!;
             if (i === nextSlideIdx) {
-                slides[i] = slide; 
+                slides[i] = slide;
                 break;
             }
         }
     }
 
     return {
-        ...presentation, 
+        ...presentation,
         slides: slides
     }
 }

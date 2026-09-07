@@ -22,4 +22,3 @@ function updatedPresentationName(presentation: Presentation, newName: string): P
 function savePresentation(presentation: Presentation): string {
     return JSON.stringify(presentation);
 }
-

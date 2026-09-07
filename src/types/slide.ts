@@ -2,7 +2,7 @@ import type { SlideObject } from './objects'
 type Slide = { 
     id: string;
     name: string;
-    objects: SlideObject
+    objects: SlideObject[]
 }
 
 enum Color {

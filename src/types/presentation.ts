@@ -8,4 +8,4 @@ type Presentation = {
     activeSlideId: string | null;
 }
 
-export type { Presentation }
+export type { Presentation }ё
