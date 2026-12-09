@@ -90,9 +90,8 @@ function updateTextObjectStyle(
     if (!target || target.type !== 'text') {
         return slide;
     }
-    return updateObject(slide, objectId, (object) =>
-        object.type === 'text' ? { ...object, fontFamily, fontSize, fontColor } : object,
-    );
+    const updated: TextObject = { ...target, fontFamily, fontSize, fontColor };
+    return updateObject(slide, objectId, () => updated);
 }
 
 export {
