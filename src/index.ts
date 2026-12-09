@@ -1,8 +1,8 @@
-export type { Presentation } from './types/presentation.js';
-export type { Background, Slide } from './types/slide.js';
-export type { BaseObject, TextObject, ImageObject, SlideObject } from './types/objects.js';
-export { generateId } from './utils/id.js';
-export {
+import type { Presentation } from './types/presentation.js';
+import type { Background, Slide } from './types/slide.js';
+import type { BaseObject, TextObject, ImageObject, SlideObject } from './types/objects.js';
+import { generateId } from './utils/id.js';
+import {
     createPresentation,
     updatePresentationName,
     savePresentation,
@@ -14,3 +14,48 @@ export {
     duplicateSlide,
     updateSlide,
 } from './functions/presentation.js';
+import {
+    setSlideBackgroundColor,
+    setSlideBackgroundImage,
+    setSlideBackgroundGradient,
+    clearSlideBackground,
+} from './functions/slide.js';
+import {
+    addTextObject,
+    addImageObject,
+    removeObject,
+    moveObject,
+    resizeObject,
+    updateTextObjectStyle,
+} from './functions/objects.js';
+
+export {
+    type Presentation,
+    type Background,
+    type Slide,
+    type BaseObject,
+    type TextObject,
+    type ImageObject,
+    type SlideObject,
+    generateId,
+    createPresentation,
+    updatePresentationName,
+    savePresentation,
+    loadPresentation,
+    addSlide,
+    removeSlides,
+    moveSlide,
+    setActiveSlide,
+    duplicateSlide,
+    updateSlide,
+    setSlideBackgroundColor,
+    setSlideBackgroundImage,
+    setSlideBackgroundGradient,
+    clearSlideBackground,
+    addTextObject,
+    addImageObject,
+    removeObject,
+    moveObject,
+    resizeObject,
+    updateTextObjectStyle,
+};
