@@ -1,5 +1,4 @@
-import type { TextObject } from '../types/objects';
-import type { Slide, Color } from '../types/slide';
+import type { Slide } from '../types/slide.js';
 
 function addTextObject(
     slide: Slide,
@@ -10,13 +9,14 @@ function addTextObject(
     height: number,
     fontFamily: string,
     fontSize: number,
-    fontColor: Color | string,
+    fontColor: string,
     generateFn: (type: string) => string
 ): Slide {
     return {
         ...slide,
         objects: [...slide.objects, {
             id: generateFn('text'),
+            type: 'text',
             content: content,
             x: x,
             y: y,
@@ -44,7 +44,8 @@ function addImageObject(
         objects: [
             ...slide.objects, {
                 id: generateFn('image'),
-                path: imageUrl,
+                type: 'image',
+                src: imageUrl,
                 x: x,
                 y: y,
                 width: width,
@@ -104,7 +105,7 @@ function updateTextObjectStyle(
     objectId: string, 
     fontFamily: string, 
     fontSize: number, 
-    fontColor: Color | string
+    fontColor: string
 ): Slide 
 {
     return {

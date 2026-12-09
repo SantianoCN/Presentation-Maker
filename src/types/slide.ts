@@ -1,20 +1,16 @@
-import type { SlideObject } from './objects'
-type Slide = { 
+import type { SlideObject } from './objects.js';
+
+type Background =
+    | { type: 'none' }
+    | { type: 'color'; color: string }
+    | { type: 'image'; src: string }
+    | { type: 'gradient'; colors: string[]; angle: number };
+
+type Slide = {
     id: string;
     name: string;
-    objects: SlideObject[]
-}
+    background: Background;
+    objects: SlideObject[];
+};
 
-enum Color {
-    Red = '#FF0000',
-    Green = '#00FF00',
-    Blue = '#0000FF',
-}
-
-type Background = Color | string; 
-
-export type { 
-    Color,
-    Slide, 
-    Background 
-}
+export type { Background, Slide };
