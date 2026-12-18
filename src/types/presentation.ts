@@ -1,4 +1,3 @@
-
 import type { Slide } from './slide';
 
 type Presentation = { 

@@ -44,7 +44,7 @@ function addImageObject(
         objects: [
             ...slide.objects, {
                 id: generateFn('image'),
-                path: imageUrl,
+                imageUrl: imageUrl,
                 x: x,
                 y: y,
                 width: width,
@@ -70,12 +70,17 @@ function moveObject(
     newX: number, 
     newY: number
 ): Slide {
-    const obj = slide.objects.find(o => o.id === objectId);
-    obj!.x = newX;
-    obj!.y = newY;
     return {
         ...slide,
-        objects: [...slide.objects, obj!]
+        objects: slide.objects.map(obj => 
+            obj.id == objectId
+            ? {
+                ...obj,
+                x: newX,
+                y: newY
+            }
+            : obj
+        )
     }
 }
 

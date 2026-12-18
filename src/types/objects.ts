@@ -18,7 +18,7 @@ type TextObject = Object & {
 }
 
 type ImageObject = Object & {
-    path: string;
+    imageUrl: string;
 }
 
 export type {
