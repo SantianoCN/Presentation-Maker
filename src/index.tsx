@@ -1,6 +1,7 @@
 import type { Presentation } from './types/presentation.js';
 import type { Background, Slide } from './types/slide.js';
 import type { BaseObject, TextObject, ImageObject, SlideObject } from './types/objects.js';
+import { createTestPresentation } from './data.js';
 import { generateId } from './utils/id.js';
 import {
     createPresentation,
@@ -29,6 +30,8 @@ import {
     updateTextObjectStyle,
 } from './functions/objects.js';
 
+const initialPresentation = createTestPresentation();
+
 export {
     type Presentation,
     type Background,
@@ -38,6 +41,7 @@ export {
     type ImageObject,
     type SlideObject,
     generateId,
+    initialPresentation,
     createPresentation,
     updatePresentationName,
     savePresentation,
