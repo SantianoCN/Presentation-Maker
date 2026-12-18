@@ -1,87 +1,39 @@
-import type { Slide } from "../types/slide";
-import type { Presentation } from '../types/presentation';
+import type { Slide } from '../types/slide.js';
 
-function addSlide( presentation: Presentation, slide: Slide): Presentation
-{
+function setSlideBackgroundColor(slide: Slide, color: string): Slide {
     return {
-        ...presentation,
-        slides: [...presentation.slides, slide]
-    }
+        ...slide,
+        background: { type: 'color', color },
+    };
 }
 
-function removeSlides(
-    presentation: Presentation, 
-    slidesIds: string[]
-): Presentation
-{
+function setSlideBackgroundImage(slide: Slide, imageUrl: string): Slide {
     return {
-        ...presentation,
-        slides: presentation.slides.filter(
-            slide => !slidesIds.includes(slide.id)
-        )
-    }
+        ...slide,
+        background: { type: 'image', src: imageUrl },
+    };
 }
 
-function moveSlide(
-    presentation: Presentation,
-    slideId: string, 
-    newIndex: number
-): Presentation
-{
-    const slide = presentation.slides.find(s => s.id === slideId);
-    const slides = slide 
-        ? presentation.slides.filter(s => s.id !== slide.id)
-        : presentation.slides;
-    
-    if (slide) {
-        for (let i = slides.length - 1; i >= 0; i--) {
-            slides[i + 1] = slides[i]!; 
-            if (i === newIndex) {
-                slides[i] = slide; 
-                break;
-            }
-        }
+function setSlideBackgroundGradient(slide: Slide, colors: string[], angle: number = 90): Slide {
+    if (colors.length < 2) {
+        return slide;
     }
-
     return {
-        ...presentation, 
-        slides: slides
-    }
+        ...slide,
+        background: { type: 'gradient', colors: [...colors], angle },
+    };
 }
 
-function setActiveSlide(presentation: Presentation, slideId: string): Presentation 
-{
+function clearSlideBackground(slide: Slide): Slide {
     return {
-        ...presentation,
-        activeSlideId: slideId
-    }
+        ...slide,
+        background: { type: 'none' },
+    };
 }
 
-function duplicateSlide(presentation: Presentation, slideId: string): Presentation 
-{
-    const slide = presentation.slides.find(s => s.id === slideId);
-    const slides = slide 
-        ? presentation.slides.filter(s => s.id !== slide.id)
-        : presentation.slides;
-    
-    if (slide) {
-        const nextSlideIdx = presentation
-            .slides
-            .findIndex(
-                s => s.id === slide!.id
-            ) + 1;
-            
-        for (let i = slides.length - 1; i >= 0; i--) {
-            slides[i + 1] = slides[i]!; 
-            if (i === nextSlideIdx) {
-                slides[i] = slide; 
-                break;
-            }
-        }
-    }
-
-    return {
-        ...presentation, 
-        slides: slides
-    }
-}
+export {
+    setSlideBackgroundColor,
+    setSlideBackgroundImage,
+    setSlideBackgroundGradient,
+    clearSlideBackground,
+};

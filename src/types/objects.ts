@@ -1,29 +1,24 @@
-import type { Color } from '../types/slide';
-
-type SlideObject = TextObject | ImageObject;
-
-type Object = { 
+type BaseObject = {
     id: string;
     x: number;
     y: number;
-    height: number;
     width: number;
-}
+    height: number;
+};
 
-type TextObject = Object & {
+type TextObject = BaseObject & {
+    type: 'text';
     content: string;
     fontFamily: string;
     fontSize: number;
-    fontColor: Color | string;
-}
+    fontColor: string;
+};
 
-type ImageObject = Object & {
-    imageUrl: string;
-}
+type ImageObject = BaseObject & {
+    type: 'image';
+    src: string;
+};
 
-export type {
-    Object,
-    ImageObject,
-    TextObject,
-    SlideObject
-}
+type SlideObject = TextObject | ImageObject;
+
+export type { BaseObject, TextObject, ImageObject, SlideObject };

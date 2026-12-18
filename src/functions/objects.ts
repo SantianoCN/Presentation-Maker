@@ -1,5 +1,20 @@
-import type { TextObject } from '../types/objects';
-import type { Slide, Color } from '../types/slide';
+import type { Slide } from '../types/slide.js';
+import type { ImageObject, SlideObject, TextObject } from '../types/objects.js';
+import { generateId } from '../utils/id.js';
+
+function hasObject(slide: Slide, objectId: string): boolean {
+    return slide.objects.some((object) => object.id === objectId);
+}
+
+function updateObject(slide: Slide, objectId: string, updater: (object: SlideObject) => SlideObject): Slide {
+    if (!hasObject(slide, objectId)) {
+        return slide;
+    }
+    return {
+        ...slide,
+        objects: slide.objects.map((object) => (object.id === objectId ? updater(object) : object)),
+    };
+}
 
 function addTextObject(
     slide: Slide,
@@ -10,120 +25,80 @@ function addTextObject(
     height: number,
     fontFamily: string,
     fontSize: number,
-    fontColor: Color | string,
-    generateFn: (type: string) => string
+    fontColor: string,
 ): Slide {
+    const textObject: TextObject = {
+        id: generateId(),
+        type: 'text',
+        x,
+        y,
+        width,
+        height,
+        content,
+        fontFamily,
+        fontSize,
+        fontColor,
+    };
     return {
         ...slide,
-        objects: [...slide.objects, {
-            id: generateFn('text'),
-            content: content,
-            x: x,
-            y: y,
-            width: width,
-            height: height,
-            fontFamily: fontFamily,
-            fontSize: fontSize,
-            fontColor: fontColor
-        }]
-    }
+        objects: [...slide.objects, textObject],
+    };
 }
 
-function addImageObject(
-    slide: Slide,
-    imageUrl: string,
-    x: number,
-    y: number,
-    width: number,
-    height: number,
-    generateFn: (type: string) => string
-): Slide 
-{
+function addImageObject(slide: Slide, imageUrl: string, x: number, y: number, width: number, height: number): Slide {
+    const imageObject: ImageObject = {
+        id: generateId(),
+        type: 'image',
+        x,
+        y,
+        width,
+        height,
+        src: imageUrl,
+    };
     return {
         ...slide,
-        objects: [
-            ...slide.objects, {
-                id: generateFn('image'),
-                imageUrl: imageUrl,
-                x: x,
-                y: y,
-                width: width,
-                height:  height
-            }
-        ]
-    }
+        objects: [...slide.objects, imageObject],
+    };
 }
 
-function removeObject(slide: Slide, objectId: string): Slide 
-{
+function removeObject(slide: Slide, objectId: string): Slide {
+    if (!hasObject(slide, objectId)) {
+        return slide;
+    }
     return {
         ...slide,
-        objects: slide.objects.filter(
-            o => o.id !== objectId
-        )
-    }
-} 
-
-function moveObject(
-    slide: Slide,
-    objectId: string,
-    newX: number, 
-    newY: number
-): Slide {
-    return {
-        ...slide,
-        objects: slide.objects.map(obj => 
-            obj.id == objectId
-            ? {
-                ...obj,
-                x: newX,
-                y: newY
-            }
-            : obj
-        )
-    }
+        objects: slide.objects.filter((object) => object.id !== objectId),
+    };
 }
 
+function moveObject(slide: Slide, objectId: string, newX: number, newY: number): Slide {
+    return updateObject(slide, objectId, (object) => ({ ...object, x: newX, y: newY }));
+}
 
-function resizeObject(
-    slide: Slide,
-    objectId: string,
-    newWidth: number,
-    newHeight: number 
-): Slide
-{
-    const obj = slide.objects.find(o => o.id === objectId);
-    if (!obj) 
-        return { ...slide } 
-
-    obj.width = newWidth;
-    obj.height = newHeight;
-    return {
-        ...slide,
-        objects: [...slide.objects.filter(o => o.id !== objectId), obj]
-    }
+function resizeObject(slide: Slide, objectId: string, newWidth: number, newHeight: number): Slide {
+    return updateObject(slide, objectId, (object) => ({ ...object, width: newWidth, height: newHeight }));
 }
 
 function updateTextObjectStyle(
-    slide: Slide, 
-    objectId: string, 
-    fontFamily: string, 
-    fontSize: number, 
-    fontColor: Color | string
-): Slide 
-{
-    return {
-        ...slide,
-        objects: slide.objects.map(obj =>
-            obj.id === objectId
-                ? { 
-                    ...obj, 
-                    fontColor: 
-                    fontColor, 
-                    fontFamily: fontFamily,
-                    fontSize: fontSize
-                }
-                : obj
-        )
+    slide: Slide,
+    objectId: string,
+    fontFamily: string,
+    fontSize: number,
+    fontColor: string,
+): Slide {
+    const target = slide.objects.find((object) => object.id === objectId);
+    if (!target || target.type !== 'text') {
+        return slide;
     }
+    const updated: TextObject = { ...target, fontFamily, fontSize, fontColor };
+    return updateObject(slide, objectId, () => updated);
 }
+
+export {
+    addTextObject,
+    addImageObject,
+    removeObject,
+    moveObject,
+    resizeObject,
+    updateTextObjectStyle,
+};
