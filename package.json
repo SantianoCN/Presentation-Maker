@@ -6,14 +6,22 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "dev": "vite"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.0.0",
     "tsx": "^4.23.13",
     "typescript": "^7.0.2",
+    "vite": "^8.4.4",
     "vitest": "^5.0.0"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
