@@ -10,10 +10,9 @@ function updateObject(slide: Slide, objectId: string, updater: (object: SlideObj
     if (!hasObject(slide, objectId)) {
         return slide;
     }
-    return {
-        ...slide,
+    return Object.assign({}, slide, {
         objects: slide.objects.map((object) => (object.id === objectId ? updater(object) : object)),
-    };
+    });
 }
 
 function addTextObject(
@@ -39,10 +38,9 @@ function addTextObject(
         fontSize,
         fontColor,
     };
-    return {
-        ...slide,
-        objects: [...slide.objects, textObject],
-    };
+    return Object.assign({}, slide, {
+        objects: slide.objects.concat(textObject),
+    });
 }
 
 function addImageObject(slide: Slide, imageUrl: string, x: number, y: number, width: number, height: number): Slide {
@@ -55,28 +53,26 @@ function addImageObject(slide: Slide, imageUrl: string, x: number, y: number, wi
         height,
         src: imageUrl,
     };
-    return {
-        ...slide,
-        objects: [...slide.objects, imageObject],
-    };
+    return Object.assign({}, slide, {
+        objects: slide.objects.concat(imageObject),
+    });
 }
 
 function removeObject(slide: Slide, objectId: string): Slide {
     if (!hasObject(slide, objectId)) {
         return slide;
     }
-    return {
-        ...slide,
+    return Object.assign({}, slide, {
         objects: slide.objects.filter((object) => object.id !== objectId),
-    };
+    });
 }
 
 function moveObject(slide: Slide, objectId: string, newX: number, newY: number): Slide {
-    return updateObject(slide, objectId, (object) => ({ ...object, x: newX, y: newY }));
+    return updateObject(slide, objectId, (object) => Object.assign({}, object, { x: newX, y: newY }));
 }
 
 function resizeObject(slide: Slide, objectId: string, newWidth: number, newHeight: number): Slide {
-    return updateObject(slide, objectId, (object) => ({ ...object, width: newWidth, height: newHeight }));
+    return updateObject(slide, objectId, (object) => Object.assign({}, object, { width: newWidth, height: newHeight }));
 }
 
 function updateTextObjectStyle(
@@ -90,7 +86,7 @@ function updateTextObjectStyle(
     if (!target || target.type !== 'text') {
         return slide;
     }
-    const updated: TextObject = { ...target, fontFamily, fontSize, fontColor };
+    const updated: TextObject = Object.assign({}, target, { fontFamily, fontSize, fontColor });
     return updateObject(slide, objectId, () => updated);
 }
 

@@ -22,10 +22,9 @@ function createPresentation(name: string): Presentation {
 }
 
 function updatePresentationName(presentation: Presentation, name: string): Presentation {
-    return {
-        ...presentation,
+    return Object.assign({}, presentation, {
         name,
-    };
+    });
 }
 
 function savePresentation(presentation: Presentation): string {
@@ -38,10 +37,9 @@ function loadPresentation(json: string): Presentation {
 
 function addSlide(presentation: Presentation, slideName?: string): Presentation {
     const name = slideName ?? `Слайд ${presentation.slides.length + 1}`;
-    return {
-        ...presentation,
-        slides: [...presentation.slides, createEmptySlide(name)],
-    };
+    return Object.assign({}, presentation, {
+        slides: presentation.slides.concat(createEmptySlide(name)),
+    });
 }
 
 function findNeighbourSlideId(presentation: Presentation, removedIds: string[]): string | null {
@@ -62,11 +60,10 @@ function removeSlides(presentation: Presentation, slideIds: string[]): Presentat
         return presentation;
     }
     const isActiveRemoved = presentation.activeSlideId !== null && slideIds.includes(presentation.activeSlideId);
-    return {
-        ...presentation,
+    return Object.assign({}, presentation, {
         slides,
         activeSlideId: isActiveRemoved ? findNeighbourSlideId(presentation, slideIds) : presentation.activeSlideId,
-    };
+    });
 }
 
 function moveSlide(presentation: Presentation, slideId: string, newIndex: number): Presentation {
@@ -76,20 +73,18 @@ function moveSlide(presentation: Presentation, slideId: string, newIndex: number
     }
     const rest = presentation.slides.filter((item) => item.id !== slideId);
     const index = Math.max(0, Math.min(newIndex, rest.length));
-    return {
-        ...presentation,
-        slides: [...rest.slice(0, index), slide, ...rest.slice(index)],
-    };
+    return Object.assign({}, presentation, {
+        slides: rest.slice(0, index).concat(slide, rest.slice(index)),
+    });
 }
 
 function setActiveSlide(presentation: Presentation, slideId: string): Presentation {
     if (!presentation.slides.some((slide) => slide.id === slideId)) {
         return presentation;
     }
-    return {
-        ...presentation,
+    return Object.assign({}, presentation, {
         activeSlideId: slideId,
-    };
+    });
 }
 
 function duplicateSlide(presentation: Presentation, slideId: string): Presentation {
@@ -98,26 +93,23 @@ function duplicateSlide(presentation: Presentation, slideId: string): Presentati
     if (!original) {
         return presentation;
     }
-    const copy: Slide = {
-        ...original,
+    const copy: Slide = Object.assign({}, original, {
         id: generateId(),
         name: `${original.name} (копия)`,
-        objects: original.objects.map((object) => ({ ...object, id: generateId() })),
-    };
-    return {
-        ...presentation,
-        slides: [...presentation.slides.slice(0, index + 1), copy, ...presentation.slides.slice(index + 1)],
-    };
+        objects: original.objects.map((object) => Object.assign({}, object, { id: generateId() })),
+    });
+    return Object.assign({}, presentation, {
+        slides: presentation.slides.slice(0, index + 1).concat(copy, presentation.slides.slice(index + 1)),
+    });
 }
 
 function updateSlide(presentation: Presentation, slideId: string, updater: (slide: Slide) => Slide): Presentation {
     if (!presentation.slides.some((slide) => slide.id === slideId)) {
         return presentation;
     }
-    return {
-        ...presentation,
+    return Object.assign({}, presentation, {
         slides: presentation.slides.map((slide) => (slide.id === slideId ? updater(slide) : slide)),
-    };
+    });
 }
 
 export {

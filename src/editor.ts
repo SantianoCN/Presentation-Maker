@@ -27,4 +27,15 @@ function addEditorChangeHandler(handler: () => void): void {
     editorChangeHandler = handler;
 }
 
-export { type Modifier, setInitialState, getState, dispatch, addEditorChangeHandler };
+let previewMode = false;
+
+function setPreviewMode(mode: boolean): void {
+    previewMode = mode;
+    editorChangeHandler?.();
+}
+
+function getPreviewMode(): boolean {
+    return previewMode;
+}
+
+export { type Modifier, setInitialState, getState, dispatch, addEditorChangeHandler, setPreviewMode, getPreviewMode };

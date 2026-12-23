@@ -151,7 +151,7 @@ describe('setSlideBackgroundGradient', () => {
 
 describe('clearSlideBackground', () => {
     it('сбрасывает фон', () => {
-        const input = { ...makeSlide('s1'), background: { type: 'color' as const, color: '#00ff00' } };
+        const input = Object.assign({}, makeSlide('s1'), { background: { type: 'color' as const, color: '#00ff00' } });
         const result = callFrozen(input, (slide) => clearSlideBackground(slide));
 
         expect(result).not.toBe(input);

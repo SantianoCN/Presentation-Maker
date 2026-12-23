@@ -3,7 +3,7 @@ import type { Presentation } from './types/presentation.js';
 import type { Background, Slide } from './types/slide.js';
 import type { BaseObject, TextObject, ImageObject, SlideObject } from './types/objects.js';
 import { createTestPresentation } from './data.js';
-import { addEditorChangeHandler, dispatch, getState, setInitialState } from './editor.js';
+import { addEditorChangeHandler, getPreviewMode, getState, setInitialState, setPreviewMode } from './editor.js';
 import { generateId } from './utils/id.js';
 import {
     createPresentation,
@@ -31,20 +31,10 @@ import {
     resizeObject,
     updateTextObjectStyle,
 } from './functions/objects.js';
+import { App } from './components/App.js';
 
 const initialPresentation = createTestPresentation();
 setInitialState(initialPresentation);
-
-function App({ presentation }: { presentation: Presentation }) {
-    return (
-        <main>
-            <h1>{presentation.name}</h1>
-            <button type="button" onClick={() => dispatch(updatePresentationName, 'Новое название')}>
-                Переименовать презентацию
-            </button>
-        </main>
-    );
-}
 
 if (typeof document !== 'undefined') {
     const container = document.getElementById('root');
@@ -61,6 +51,11 @@ if (typeof document !== 'undefined') {
 
         renderApp();
         addEditorChangeHandler(renderApp);
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && getPreviewMode()) {
+                setPreviewMode(false);
+            }
+        });
     }
 }
 

@@ -70,7 +70,7 @@ describe('moveObject', () => {
 
         expect(result).not.toBe(input);
         expect(result.objects[0]).toBe(input.objects[0]);
-        expect(result.objects[1]).toEqual({ ...makeImage('i1'), x: 50, y: 60 });
+        expect(result.objects[1]).toEqual(Object.assign({}, makeImage('i1'), { x: 50, y: 60 }));
     });
 
     it('возвращает исходный слайд для несуществующего id', () => {
@@ -87,7 +87,7 @@ describe('resizeObject', () => {
         const result = callFrozen(input, (slide) => resizeObject(slide, 't1', 500, 250));
 
         expect(result).not.toBe(input);
-        expect(result.objects[0]).toEqual({ ...makeText('t1'), width: 500, height: 250 });
+        expect(result.objects[0]).toEqual(Object.assign({}, makeText('t1'), { width: 500, height: 250 }));
     });
 
     it('возвращает исходный слайд для несуществующего id', () => {
@@ -104,7 +104,7 @@ describe('updateTextObjectStyle', () => {
         const result = callFrozen(input, (slide) => updateTextObjectStyle(slide, 't1', 'Roboto', 32, '#ff0000'));
 
         expect(result).not.toBe(input);
-        expect(result.objects[0]).toEqual({ ...makeText('t1'), fontFamily: 'Roboto', fontSize: 32, fontColor: '#ff0000' });
+        expect(result.objects[0]).toEqual(Object.assign({}, makeText('t1'), { fontFamily: 'Roboto', fontSize: 32, fontColor: '#ff0000' }));
         expect(result.objects[1]).toBe(input.objects[1]);
     });
 

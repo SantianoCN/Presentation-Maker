@@ -53,10 +53,8 @@ describe('updatePresentationName', () => {
 
 describe('savePresentation / loadPresentation', () => {
     it('round-trip возвращает равный объект', () => {
-        const input: Presentation = {
-            ...makePresentation(['s1', 's2']),
-            slides: [makeSlide('s1', [makeText('t1'), makeImage('i1')]), makeSlide('s2')],
-        };
+        const input: Presentation = makePresentation(['s1', 's2']);
+        input.slides[0] = makeSlide('s1', [makeText('t1'), makeImage('i1')]);
         const json = callFrozen(input, (p) => savePresentation(p));
         const result = callFrozen(json, (text) => loadPresentation(text));
 
@@ -109,10 +107,8 @@ describe('setActiveSlide', () => {
 
 describe('duplicateSlide', () => {
     it('вставляет копию после оригинала с новыми id', () => {
-        const input: Presentation = {
-            ...makePresentation(['s1', 's2']),
-            slides: [makeSlide('s1', [makeText('t1'), makeImage('i1')]), makeSlide('s2')],
-        };
+        const input: Presentation = makePresentation(['s1', 's2']);
+        input.slides[0] = makeSlide('s1', [makeText('t1'), makeImage('i1')]);
         const result = callFrozen(input, (p) => duplicateSlide(p, 's1'));
         const copy = result.slides[1];
 
@@ -124,7 +120,10 @@ describe('duplicateSlide', () => {
         expect(copy?.name).toBe('Слайд s1 (копия)');
         expect(copy?.objects.map((object) => object.id)).not.toContain('t1');
         expect(copy?.objects.map((object) => object.id)).not.toContain('i1');
-        expect(copy?.objects.map(({ id, ...rest }) => rest)).toEqual(input.slides[0]?.objects.map(({ id, ...rest }) => rest));
+        const expectedObjects = input.slides[0].objects.map((object, index) =>
+            Object.assign({}, object, { id: copy.objects[index].id }),
+        );
+        expect(copy.objects).toEqual(expectedObjects);
         expect(result.activeSlideId).toBe('s1');
     });
 
@@ -139,7 +138,7 @@ describe('duplicateSlide', () => {
 describe('updateSlide', () => {
     it('применяет updater только к нужному слайду', () => {
         const input = makePresentation(['s1', 's2']);
-        const result = callFrozen(input, (p) => updateSlide(p, 's2', (slide) => ({ ...slide, name: 'Изменён' })));
+        const result = callFrozen(input, (p) => updateSlide(p, 's2', (slide) => Object.assign({}, slide, { name: 'Изменён' })));
 
         expect(result).not.toBe(input);
         expect(result.slides[0]).toBe(input.slides[0]);
@@ -148,7 +147,7 @@ describe('updateSlide', () => {
 
     it('возвращает исходную презентацию для несуществующего id', () => {
         const input = makePresentation(['s1']);
-        const result = callFrozen(input, (p) => updateSlide(p, 'missing', (slide) => ({ ...slide, name: 'X' })));
+        const result = callFrozen(input, (p) => updateSlide(p, 'missing', (slide) => Object.assign({}, slide, { name: 'X' })));
 
         expect(result).toBe(input);
     });
